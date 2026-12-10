@@ -94,7 +94,8 @@ class BuildExt(build_ext):
             if len(openmp_params) == 0:
                 warnings.warn(
                     "\x1b[31;20m OpenMP is not installed on this system. "
-                    "Please install it to have all the benefits from the program.\x1b[0m"
+                    "Please install it to have all the benefits from the program.\x1b[0m",
+                    stacklevel=2,
                 )
             else:
                 for param in openmp_params:

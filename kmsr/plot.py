@@ -22,7 +22,7 @@ def plot_2d_ax(
     ax.scatter(_centers[:, 0], _centers[:, 1], c="red", s=50, alpha=0.5, marker="X")
 
     if centers is not None and radii is not None:
-        for i, ((x, y), radius) in enumerate(zip(centers, radii)):
+        for i, ((x, y), radius) in enumerate(zip(centers, radii, strict=True)):
             circle = Circle(
                 (x, y),
                 radius,
@@ -80,7 +80,7 @@ def plot_3d_ax(
     )
 
     if centers is not None and radii is not None:
-        for i, ((c_x, c_y, c_z), radius) in enumerate(zip(centers, radii)):
+        for i, ((c_x, c_y, c_z), radius) in enumerate(zip(centers, radii, strict=True)):
             u, v = np.mgrid[0 : 2 * np.pi : 20j, 0 : np.pi : 10j]  # type: ignore
             x = c_x + radius * np.cos(u) * np.sin(v)
             y = c_y + radius * np.sin(u) * np.sin(v)
@@ -214,7 +214,7 @@ def plot_multiple_results(
     if title is None:
         title = [f"Plot {i}" for i in range(ll)]
 
-    for params in zip(axs, clusters, centers, radii, title):
+    for params in zip(axs, clusters, centers, radii, title, strict=True):
         plot_ax(np.array(points), *params, cmap=cmap)
 
     if output_path is not None:

@@ -223,7 +223,7 @@ class KMSR(BaseEstimator, ClusterMixin, ClassNamePrefixFeaturesOutMixin):
             raise ValueError(f"epsilon must be >= 0; got {self.epsilon}")
 
         if not isinstance(self.n_u, (int, np.integer)):
-            raise TypeError(f"n_u must be an integer," f"got {type(self.n_u).__name__}")
+            raise TypeError(f"n_u must be an integer, got {type(self.n_u).__name__}")
         if self.n_u < 1:
             raise ValueError(f"n_u must be >= 1, got {self.n_u}")
         if not isinstance(self.n_test_radii, (int, np.integer)):
